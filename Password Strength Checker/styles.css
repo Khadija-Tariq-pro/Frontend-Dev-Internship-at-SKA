@@ -1,0 +1,195 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Colors ---------- */
+:root {
+  --page-bg: #eef3f6;
+
+  /* Strength levels: main color + lighter color for the bar gradient */
+  --weak: #e04848;    --weak-light: #ff8a80;
+  --medium: #ef9a14;  --medium-light: #ffd95e;
+  --strong: #25a85f;  --strong-light: #8be58f;
+  --very: #2f6fdd;    --very-light: #7ec0ff;
+}
+
+/* Bootstrap 5.3 switches theme with data-bs-theme (set in script.js) */
+[data-bs-theme="dark"] {
+  --page-bg: #0e171d;
+
+  --weak: #f06b6b;    --weak-light: #ff9b92;
+  --medium: #f0a93f;  --medium-light: #ffd966;
+  --strong: #4cc38a;  --strong-light: #94eaa0;
+  --very: #6aa2ff;    --very-light: #98d0ff;
+}
+
+/* ---------- Base ---------- */
+body {
+  background-color: var(--page-bg);
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 25px;
+}
+
+.intro { max-width: 62ch; }
+
+.field-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+}
+#password {
+  font-size: 1.05rem;
+}
+.btn { min-height: 44px; }
+#examples .btn {
+  min-height: 36px;
+  font-size: 0.82rem;
+}
+#examples .tag {
+  font-size: 0.72rem;
+  color: var(--bs-secondary-color);
+  margin-left: 0.4rem;
+}
+
+/* ---------- Strength levels ----------
+   JavaScript sets data-level on #main. We turn that into two variables
+   (--lv and --lv-light) that the padlock, bar and caption all use. */
+[data-level="none"]   { --lv: var(--bs-secondary-color); --lv-light: var(--bs-secondary-color); }
+[data-level="weak"]   { --lv: var(--weak);   --lv-light: var(--weak-light); }
+[data-level="medium"] { --lv: var(--medium); --lv-light: var(--medium-light); }
+[data-level="strong"] { --lv: var(--strong); --lv-light: var(--strong-light); }
+[data-level="very"]   { --lv: var(--very);   --lv-light: var(--very-light); }
+
+/* ---------- Strength indicator card ---------- */
+.gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 1.5rem 1.25rem 1.1rem;
+  border-radius: 1rem;
+  background-color: var(--bs-tertiary-bg);
+  box-shadow: inset 0 0 0 1px var(--bs-border-color);
+}
+
+.lock {
+  width: 88px;
+  height: 88px;
+  color: var(--lv);
+  filter: drop-shadow(0 10px 12px color-mix(in srgb, var(--lv) 38%, transparent));
+  transition: color 0.3s, filter 0.3s;
+}
+
+.level-label {
+  font-size: 2.1rem;
+  line-height: 1.1;
+}
+
+.percent {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--bs-secondary-color);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.4rem;
+}
+
+/* 10 small segments; the ones with .on get the gradient */
+.bar {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+}
+.bar span {
+  height: 14px;
+  border-radius: 4px;
+  background-color: var(--bs-secondary-bg);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+.bar span.on {
+  background: linear-gradient(90deg, var(--lv-light), var(--lv));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--lv) 40%, transparent);
+}
+
+.caption {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--lv);
+}
+
+/* ---------- Suggestions ---------- */
+#suggestions li {
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.5rem;
+  background-color: var(--bs-tertiary-bg);
+  font-size: 0.92rem;
+}
+#suggestions li.good {
+  color: var(--strong);
+  font-weight: 500;
+}
+
+/* ---------- Requirements checklist ---------- */
+.checklist .list-group-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-left: 0;
+  padding-right: 0;
+  background: transparent;
+  font-size: 0.93rem;
+  color: var(--bs-secondary-color);
+}
+.checklist .list-group-item.ok { color: var(--bs-body-color); }
+
+.checklist .mark {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--bs-border-color);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  transition: all 0.2s;
+}
+.checklist .mark svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+.checklist .ok .mark {
+  background-color: var(--strong);
+  border-color: var(--strong);
+  color: #fff;
+}
+.checklist .fail .mark {
+  border-color: var(--weak);
+  color: var(--weak);
+}
+.checklist .opt {
+  margin-left: auto;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  color: var(--bs-secondary-color);
+}
+
+/* ---------- Level guide ---------- */
+.legend svg { flex: none; width: 26px; height: 26px; }
+.lv-weak   { color: var(--weak); }
+.lv-medium { color: var(--medium); }
+.lv-strong { color: var(--strong); }
+.lv-very   { color: var(--very); }
+
+/* ---------- Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

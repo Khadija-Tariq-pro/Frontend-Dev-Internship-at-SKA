@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Strength Checker</title>
+  <meta name="description" content="Check your password strength in real time and get tips to make it stronger.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Padlock icons, reused with <use href="#lock-open"> and <use href="#lock-closed"> -->
+<svg width="0" height="0" class="position-absolute" aria-hidden="true" focusable="false">
+  <symbol id="lock-closed" viewBox="0 0 64 64">
+    <path d="M20 28v-7a12 12 0 0 1 24 0v7" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    <rect x="10" y="27" width="44" height="31" rx="9" fill="currentColor"/>
+    <circle cx="32" cy="40" r="4.4" fill="#fff" fill-opacity="0.92"/>
+    <rect x="30" y="42" width="4" height="9" rx="2" fill="#fff" fill-opacity="0.92"/>
+  </symbol>
+  <symbol id="lock-open" viewBox="0 0 64 64">
+    <path d="M20 28v-8a12 12 0 0 1 24 0v2" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" transform="translate(-4 -4) rotate(-14 32 28)"/>
+    <rect x="10" y="27" width="44" height="31" rx="9" fill="currentColor"/>
+    <circle cx="32" cy="40" r="4.4" fill="#fff" fill-opacity="0.92"/>
+    <rect x="30" y="42" width="4" height="9" rx="2" fill="#fff" fill-opacity="0.92"/>
+  </symbol>
+</svg>
+
+<main class="container py-4 py-md-5">
+  <header class="mb-4">
+    <h1 class="display-6 fw-bold mb-2">Password Strength Checker</h1>
+    <p class="text-body-secondary mb-0 intro">
+      Type a password to see how strong it is as you type.
+    </p>
+  </header>
+
+<div class="row g-4 align-items-start">
+<!-- LEFT: input, strength indicator, tips -->
+<div class="col-lg-7">
+<section class="card shadow-sm" id="main" data-level="none" aria-labelledby="check-title">
+  <div class="card-body p-4 d-flex flex-column gap-4">
+
+    <h2 class="h5 fw-bold mb-0" id="check-title">Your password</h2>
+
+    <!-- Password input -->
+    <div>
+      <label for="password" class="form-label field-label">Password</label>
+      <div class="input-group input-group-lg">
+        <input type="text" id="password" class="form-control" placeholder="Enter your password"
+        autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="hint">
+        <button type="button" id="copy-btn" class="btn btn-primary">Copy</button>
+      </div>
+      <div id="hint" class="form-text"></div>
+    </div>
+
+    <!-- Strength indicator -->
+    <div class="gauge">
+      <svg class="lock" viewBox="0 0 64 64" aria-hidden="true">
+        <use id="lock-use" href="#lock-open"></use>
+      </svg>
+
+      <div class="d-flex flex-column align-items-center gap-1" role="status" aria-live="polite">
+        <strong id="level-label" class="level-label">Start typing</strong>
+        <small id="level-text" class="text-body-secondary"></small>
+      </div>
+
+      <div class="w-100">
+        <div class="percent text-end" id="percent">0%</div>
+        <div class="bar" id="bar" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="caption" id="caption">Waiting for input</div>
+    </div>
+
+    <!-- Suggestions -->
+    <div>
+      <h2 class="h6 fw-bold mb-2">How to improve it</h2>
+      <ul class="list-unstyled d-grid gap-2 mb-0" id="suggestions"></ul>
+    </div>
+
+    <!-- Example passwords -->
+    <div>
+      <div class="field-label mb-2">Try an example</div>
+      <div class="d-flex flex-wrap gap-2" id="examples"></div>
+    </div>
+
+    <!-- Generate Password -->
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <button type="button" class="btn btn-primary" id="generate-btn">Generate a strong password</button>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- RIGHT: requirements + level guide -->
+<div class="col-lg-5 d-flex flex-column gap-4">
+
+  <section class="card shadow-sm" aria-labelledby="req-title">
+    <div class="card-body p-4">
+      <h2 class="h5 fw-bold mb-3" id="req-title">Requirements</h2>
+      <ul class="list-group list-group-flush checklist" id="checklist"></ul>
+    </div>
+  </section>
+
+  <section class="card shadow-sm" aria-labelledby="levels-title">
+    <div class="card-body p-4">
+      <h2 class="h5 fw-bold mb-3" id="levels-title">What the levels mean</h2>
+      <ul class="list-unstyled d-grid gap-3 mb-0 legend">
+        <li class="d-flex align-items-start gap-3">
+          <svg viewBox="0 0 64 64" class="lv-weak" aria-hidden="true"><use href="#lock-open"></use></svg>
+          <div><strong>Weak</strong><div class="small text-body-secondary">Very short, a common word, or missing most requirements.</div></div>
+        </li>
+        <li class="d-flex align-items-start gap-3">
+          <svg viewBox="0 0 64 64" class="lv-medium" aria-hidden="true"><use href="#lock-closed"></use></svg>
+          <div><strong>Medium</strong><div class="small text-body-secondary">8+ characters with some variety, or a pattern that weakens it.</div></div>
+        </li>
+        <li class="d-flex align-items-start gap-3">
+          <svg viewBox="0 0 64 64" class="lv-strong" aria-hidden="true"><use href="#lock-closed"></use></svg>
+          <div><strong>Strong</strong><div class="small text-body-secondary">10+ characters, 3 or more character types, no obvious patterns.</div></div>
+        </li>
+        <li class="d-flex align-items-start gap-3">
+          <svg viewBox="0 0 64 64" class="lv-very" aria-hidden="true"><use href="#lock-closed"></use></svg>
+          <div><strong>Very Strong</strong><div class="small text-body-secondary">14+ characters, all 4 types, hard to guess.</div></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+  </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
