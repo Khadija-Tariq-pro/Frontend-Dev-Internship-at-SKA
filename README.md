@@ -41,9 +41,32 @@ For my first weekly assignment, I developed a **Password Strength Checker** usin
 - **Live Demo:** [https://password-strength-checker-wine-sigma.vercel.app](https://password-strength-checker-wine-sigma.vercel.app)
 - **Source Code:** Available in this repository.
 
-### Task 02: Upcoming
+## Task 02: QR Code Generator
 
-**Status:** Awaiting Assignment
+**Status:** Completed Successfully
+
+For my second weekly assignment, I developed a QR Code Generator using frontend web technologies. The project focuses on instantly creating QR codes from URLs, text and contact details, with options to customize their appearance and download them as images.
+
+**Key Highlights:**
+
+* QR code generation from URLs, text and contact details.
+* Instant QR code preview.
+* Custom QR code and background colors.
+* PNG download in multiple sizes.
+* Clear and reset options.
+* Responsive design.
+
+**Technologies Used:**
+
+* HTML5
+* CSS3
+* JavaScript (ES6+)
+* qrcode-generator library (MIT License)
+
+**Project Links:**
+
+* Live Demo: https://qr-code-generator-nu-lyart.vercel.app
+* Source Code: Available in this repository.
 
 ### Task 03: Upcoming
 
