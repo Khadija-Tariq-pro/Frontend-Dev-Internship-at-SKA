@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Code Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>QR Code Generator</h1>
+    <p>Type, customize and download. Everything runs in your browser.</p>
+  </header>
+
+  <main>
+    <form id="form" class="card" novalidate>
+      <div class="tabs" role="group" aria-label="Content type">
+        <button type="button" data-mode="url" aria-pressed="true">URL</button>
+        <button type="button" data-mode="text" aria-pressed="false">Text</button>
+        <button type="button" data-mode="contact" aria-pressed="false">Contact</button>
+      </div>
+
+      <div data-panel="url">
+        <label for="url">Website address</label>
+        <input id="url" type="url" placeholder="https://example.com" autocomplete="off">
+      </div>
+      <div data-panel="text" hidden>
+        <label for="text">Your text</label>
+        <textarea id="text" rows="5" placeholder="Enter any text"></textarea>
+      </div>
+      <div data-panel="contact" class="grid" hidden>
+        <label>Full name<input id="name" type="text"></label>
+        <label>Phone<input id="phone" type="tel"></label>
+        <label>Email<input id="email" type="email"></label>
+        <label>Organization<input id="org" type="text"></label>
+      </div>
+
+      <button type="button" id="clear" class="secondary">Clear input</button>
+
+      <fieldset>
+        <legend>Appearance</legend>
+        <div class="grid">
+          <label>QR color<input id="fg" type="color" value="#111827"></label>
+          <label>Background<input id="bg" type="color" value="#ffffff"></label>
+          <label>PNG size
+            <select id="size">
+              <option value="256">256 × 256</option>
+              <option value="512" selected>512 × 512</option>
+              <option value="1024">1024 × 1024</option>
+            </select>
+          </label>
+          <label>Error correction
+            <select id="level">
+              <option value="L">Low (7%)</option>
+              <option value="M" selected>Medium (15%)</option>
+              <option value="Q">Quartile (25%)</option>
+              <option value="H">High (30%)</option>
+            </select>
+          </label>
+        </div>
+        <label class="check"><input id="transparent" type="checkbox"> Transparent background</label>
+      </fieldset>
+
+      <button type="button" id="reset-all" class="secondary">Reset everything</button>
+    </form>
+
+    <section class="card preview" aria-label="Preview">
+      <div class="frame">
+        <canvas id="canvas" role="img" aria-label="Generated QR code" hidden></canvas>
+        <p id="placeholder">Your QR code will appear here.</p>
+      </div>
+      <p id="status" role="status"></p>
+      <button type="button" id="download" disabled>Download PNG</button>
+    </section>
+  </main>
+
+  <script src="qrcode.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
