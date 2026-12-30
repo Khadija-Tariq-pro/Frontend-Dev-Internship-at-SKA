@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Card Details Form</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <!-- Live card preview (decorative: the form holds the same information) -->
+    <section class="preview" aria-hidden="true">
+      <div class="card" id="card">
+        <div class="card__inner">
+          <div class="card__face card__face--front">
+            <div class="card__top">
+              <span class="chip"></span>
+              <span class="brand" id="cardBrand">CARD</span>
+            </div>
+            <p class="card__number" id="previewNumber">•••• •••• •••• ••••</p>
+            <div class="card__bottom">
+              <div class="card__holder">
+                <span class="card__label">Cardholder</span>
+                <span class="card__value" id="previewName">YOUR NAME</span>
+              </div>
+              <div>
+                <span class="card__label">Expires</span>
+                <span class="card__value" id="previewExpiry">MM/YY</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card__face card__face--back">
+            <div class="stripe"></div>
+            <div class="signature">
+              <span class="card__label">CVV</span>
+              <span class="signature__box" id="previewCvv">•••</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <form id="cardForm" novalidate>
+        <h1>Card details</h1>
+
+        <div class="field">
+          <label for="name">Cardholder name</label>
+          <input id="name" type="text" autocomplete="cc-name" maxlength="26"
+                 placeholder="e.g. Ayesha Khan" aria-describedby="nameError">
+          <p class="error" id="nameError" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="number">Card number</label>
+          <input id="number" type="text" inputmode="numeric" autocomplete="cc-number"
+                 placeholder="1234 5678 9012 3456" aria-describedby="numberError">
+          <p class="error" id="numberError" aria-live="polite"></p>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="expiry">Expiry date (MM/YY)</label>
+            <input id="expiry" type="text" inputmode="numeric" autocomplete="cc-exp"
+                   placeholder="MM/YY" aria-describedby="expiryError">
+            <p class="error" id="expiryError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cvv">CVV</label>
+            <input id="cvv" type="text" inputmode="numeric" autocomplete="cc-csc"
+                   placeholder="123" aria-describedby="cvvError">
+            <p class="error" id="cvvError" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <button type="submit">Submit</button>
+        <p class="note">Demo only. Nothing is sent or saved. Please don't enter a real card.</p>
+      </form>
+
+      <div class="success" id="success" hidden>
+        <div class="success__icon">✓</div>
+        <h2 id="successTitle" tabindex="-1">Details accepted</h2>
+        <p>Your card passed every check.</p>
+        <button type="button" id="resetBtn">Add another card</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
