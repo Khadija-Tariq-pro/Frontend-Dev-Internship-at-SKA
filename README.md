@@ -68,9 +68,28 @@ For my second weekly assignment, I developed a QR Code Generator using frontend 
 * Live Demo: https://qr-code-generator-nu-lyart.vercel.app
 * Source Code: Available in this repository.
 
-### Task 03: Upcoming
+# Task 03: Interactive Card Details Form
 
-**Status:** Awaiting Assignment
+**Status:** Completed Successfully
+
+For my third weekly assignment, I developed an Interactive Card Details Form using frontend web technologies. The project focuses on showing a live preview of a debit or credit card as users enter their details, with automatic formatting, input validation and a card flip animation for the CVV.
+
+**Key Highlights:**
+- Live card preview of cardholder name, card number, expiry date and CVV
+- Card flip animation when the CVV field is selected
+- Automatic card number and expiry date formatting
+- Visa, Mastercard and American Express detection
+- Form validation with clear error messages
+- Responsive design
+
+**Technologies Used:**
+- HTML5
+- CSS3
+- JavaScript (ES6+)
+
+**Project Links:**
+- **Live Demo:** https://interactive-card-details-form-flame.vercel.app
+- **Source Code:** Available in this repository
 
 ### Task 04: Upcoming
 
